@@ -1,4 +1,5 @@
-import { featuredProject, projects } from "../data/portfolio";
+import { Fragment } from "react";
+import { featuredProjects, projects } from "../data/portfolio";
 
 export default function Projects() {
   return (
@@ -15,28 +16,40 @@ export default function Projects() {
             Systems, <em>shipped</em>
           </h2>
 
-          <article className="screen">
-            <div className="screen-bar">
-              <span>{featuredProject.path}</span>
-              <span className="tag">featured</span>
-            </div>
-            <div className="screen-body">
-              <h3>{featuredProject.name}</h3>
-              <p className="desc">{featuredProject.description}</p>
-              <ul>
-                {featuredProject.highlights.map((h) => (
-                  <li key={h}>{h}</li>
-                ))}
-              </ul>
-              <p className="stackline">
-                <b>stack</b> {featuredProject.stack}
-              </p>
-            </div>
-          </article>
-          <p className="screen-note">
-            Built with <span className="red">zero paid APIs and zero mock data</span> — every
-            number on the dashboard is real.
-          </p>
+          {featuredProjects.map((f) => (
+            <Fragment key={f.name}>
+              <article className="screen">
+                <div className="screen-bar">
+                  <span>{f.path}</span>
+                  <span className="tag">{f.tag}</span>
+                </div>
+                <div className="screen-body">
+                  <h3>{f.name}</h3>
+                  <p className="desc">{f.description}</p>
+                  <ul>
+                    {f.highlights.map((h) => (
+                      <li key={h}>{h}</li>
+                    ))}
+                  </ul>
+                  <p className="stackline">
+                    <b>stack</b> {f.stack}
+                  </p>
+                  {f.repo && (
+                    <a className="screen-link" href={f.repo} target="_blank" rel="noreferrer">
+                      {f.repoLabel}
+                    </a>
+                  )}
+                </div>
+              </article>
+              {f.note && (
+                <p className="screen-note">
+                  {f.note.before}
+                  <span className="red">{f.note.accent}</span>
+                  {f.note.after}
+                </p>
+              )}
+            </Fragment>
+          ))}
 
           {projects.map((p) => (
             <article className="entry" key={p.name}>

@@ -34,18 +34,49 @@ export const writerManifest = [
   "content strategy",
 ];
 
-export const featuredProject = {
-  path: "~/built/instagram-profile-intelligence",
-  name: "Instagram Profile Intelligence Engine",
-  description:
-    "A four-layer full-stack system that scrapes public Instagram profiles, computes engagement metrics, scores them through an LLM, and surfaces growth strategies on a React dashboard.",
-  highlights: [
-    "async metric computation across scraping, aggregation, scoring & UI layers",
-    "Groq LLM integration for natural-language profile analysis",
-    "dockerized deployment, clean four-layer architecture",
-  ],
-  stack: "fastapi · python · instaloader · react · postgresql · docker · groq llm",
-};
+// projects shown as dark "screen" panels — the systems-heavy flagship work
+export const featuredProjects = [
+  {
+    path: "~/built/instagram-profile-intelligence",
+    tag: "featured",
+    name: "Instagram Profile Intelligence Engine",
+    description:
+      "A four-layer full-stack system that scrapes public Instagram profiles, computes engagement metrics, scores them through an LLM, and surfaces growth strategies on a React dashboard.",
+    highlights: [
+      "async metric computation across scraping, aggregation, scoring & UI layers",
+      "Groq LLM integration for natural-language profile analysis",
+      "dockerized deployment, clean four-layer architecture",
+    ],
+    stack: "fastapi · python · instaloader · react · postgresql · docker · groq llm",
+    note: {
+      before: "Built with ",
+      accent: "zero paid APIs and zero mock data",
+      after: " — every number on the dashboard is real.",
+    },
+    repo: null,
+    repoLabel: null,
+  },
+  {
+    path: "~/built/vibeguard",
+    tag: "new",
+    name: "VibeGuard",
+    description:
+      "An async security proxy that sits between an app and any LLM provider — masking PII (emails, SSNs, API keys) before requests leave your perimeter and blocking prompt-injection attempts with a semantic firewall. It reverses the redaction on the way back, even across streaming chunks, so the client gets a personalized answer the model itself never saw.",
+    highlights: [
+      "deterministic PII masking — regex + Aho-Corasick, O(n+m)",
+      "semantic prompt-injection firewall via cosine similarity",
+      "stream-safe token rehydration across SSE chunk boundaries",
+    ],
+    stack: "python · fastapi · httpx · redis · docker",
+    note: {
+      before: "The model answers a redacted prompt — ",
+      accent: "the client still gets a personalized reply",
+      after: ".",
+    },
+    repo: "https://github.com/KD6-7/Jam-UP/pull/1",
+    repoLabel: "view the pull request ↗",
+  },
+];
 
 export const projects = [
   {
